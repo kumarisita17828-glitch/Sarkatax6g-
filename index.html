@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarkata Studio - AI Video Generator</title>
+    <style>
+        /* Colorful, Dark & Neon Theme */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #0a0a1a, #1a0b2e, #31081f); 
+            color: white; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            padding: 20px; 
+            box-sizing: border-box; 
+        }
+        .container { 
+            background: rgba(0, 0, 0, 0.7); 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 0 25px #ff2a5f; 
+            width: 100%; 
+            max-width: 800px; 
+            text-align: center; 
+            border: 1px solid #ff2a5f;
+        }
+        h1 { 
+            color: #ff2a5f; 
+            text-shadow: 0 0 10px rgba(255, 42, 95, 0.7); 
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+        p { color: #b3b3b3; margin-bottom: 30px; }
+        
+        textarea { 
+            width: 100%; 
+            height: 120px; 
+            background: #111; 
+            color: #fff; 
+            border: 2px solid #ff2a5f; 
+            border-radius: 12px; 
+            padding: 15px; 
+            font-size: 16px; 
+            resize: none; 
+            outline: none; 
+            box-sizing: border-box; 
+            margin-bottom: 25px; 
+            box-shadow: inset 0 0 10px rgba(255,42,95,0.2);
+        }
+        textarea:focus { border-color: #00d2ff; box-shadow: inset 0 0 10px rgba(0,210,255,0.3); }
+        
+        button { 
+            background: #ff2a5f; 
+            color: white; 
+            border: none; 
+            padding: 15px 40px; 
+            font-size: 18px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            font-weight: bold; 
+            box-shadow: 0 0 15px #ff2a5f;
+        }
+        button:hover { background: #ff4775; box-shadow: 0 0 25px #ff4775; transform: translateY(-2px); }
+        button:disabled { background: #444; color: #888; cursor: not-allowed; box-shadow: none; transform: none; }
+        
+        #status { 
+            margin-top: 25px; 
+            font-size: 18px; 
+            color: #00d2ff; 
+            display: none; 
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+        
+        #video-container { margin-top: 35px; display: none; }
+        video { 
+            width: 100%; 
+            border-radius: 12px; 
+            border: 2px solid #00d2ff; 
+            box-shadow: 0 0 20px rgba(0,210,255,0.4); 
+            background: #000;
+        }
+        
+        .download-btn { 
+            background: #00d2ff; 
+            margin-top: 20px; 
+            display: inline-block; 
+            text-decoration: none; 
+            padding: 12px 30px; 
+            border-radius: 8px; 
+            color: #000; 
+            font-weight: bold; 
+            transition: 0.3s;
+        }
+        .download-btn:hover { background: #33ddff; box-shadow: 0 0 20px #00d2ff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SARKATA STUDIO</h1>
+        <p>Bina API ke videos generate karne ka control center</p>
+        
+        <textarea id="promptInput" placeholder="Apni kahani ka prompt yahan likhiye... (Jaise: Ek purana mandir, raat ka samay, aur ek anjaan saya...)"></textarea>
+        
+        <button id="generateBtn" onclick="simulateVideoGeneration()">Generate Video</button>
+
+        <div id="status">Video render ho raha hai... Please wait. Website crash nahi hogi!</div>
+
+        <div id="video-container">
+            <video id="outputVideo" controls>
+                <source id="videoSource" src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                Aapka browser video tag support nahi karta.
+            </video>
+            <br>
+            <a href="https://www.w3schools.com/html/mov_bbb.mp4" download="Sarkata_Story_Video.mp4" class="download-btn" id="downloadBtn">Download Video</a>
+        </div>
+    </div>
+
+    <script>
+        function simulateVideoGeneration() {
+            const prompt = document.getElementById('promptInput').value;
+            if (prompt.trim() === "") {
+                alert("Bhai, pehle prompt toh likhiye!");
+                return;
+            }
+
+            const btn = document.getElementById('generateBtn');
+            const status = document.getElementById('status');
+            const videoContainer = document.getElementById('video-container');
+
+            // Processing UI shuru karein (Taki user ko lage system kaam kar raha hai aur crash nahi hua)
+            btn.disabled = true;
+            btn.innerText = "Processing Magic...";
+            status.style.display = "block";
+            videoContainer.style.display = "none";
+
+            // Yahan par actual mein aapka Python backend call hoga (fetch API ke dwara).
+            // Abhi ke liye hum sirf 6 seconds ka timer laga rahe hain simulation ke liye.
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerText = "Generate Another Video";
+                status.style.display = "none";
+                videoContainer.style.display = "block";
+                
+                // Note: Jab aap apna Python server banayenge, toh videoSource.src = 'aapke-local-server-ki-video-link.mp4' ho jayega
+            }, 6000); 
+        }
+    </script>
+</body>
+</html>
